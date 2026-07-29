@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ui.MainViewModel
+import com.example.ui.components.InstallAppDialog
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,6 +35,7 @@ fun SettingsScreen(
     var showPasswordDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showResetConfirmDialog by remember { mutableStateOf(false) }
+    var showInstallDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
     LazyColumn(
@@ -137,6 +139,23 @@ fun SettingsScreen(
                             onCheckedChange = { viewModel.setDarkMode(it) }
                         )
                     }
+                }
+            }
+        }
+
+        // App Installation / Home screen shortcut
+        item {
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Column {
+                    SettingsItem(
+                        icon = Icons.Default.InstallMobile,
+                        title = "Télécharger l'application",
+                        subtitle = "Ajouter FGAME à votre écran d'accueil pour un accès facile",
+                        onClick = { showInstallDialog = true }
+                    )
                 }
             }
         }
@@ -328,6 +347,13 @@ fun SettingsScreen(
                     Text("Annuler")
                 }
             }
+        )
+    }
+
+    // Install App Dialog
+    if (showInstallDialog) {
+        InstallAppDialog(
+            onDismiss = { showInstallDialog = false }
         )
     }
 }

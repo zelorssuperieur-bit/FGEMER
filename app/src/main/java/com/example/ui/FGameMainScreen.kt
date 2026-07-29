@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.ui.components.InstallAppDialog
 import com.example.ui.screens.*
 import com.example.ui.theme.FGAMETheme
 import com.example.ui.theme.NeonCyan
@@ -41,6 +42,7 @@ fun FGameMainScreen(viewModel: MainViewModel) {
     val currentUser by viewModel.currentUser.collectAsState()
 
     var currentScreen by remember { mutableStateOf(FGameScreen.FEED) }
+    var showInstallAppDialog by remember { mutableStateOf(false) }
 
     FGAMETheme(darkTheme = isDarkMode) {
         if (!authState.isLoggedIn) {
@@ -82,6 +84,14 @@ fun FGameMainScreen(viewModel: MainViewModel) {
                                 }
                             },
                             actions = {
+                                IconButton(onClick = { showInstallAppDialog = true }) {
+                                    Icon(
+                                        imageVector = Icons.Default.InstallMobile,
+                                        contentDescription = "Télécharger sur l'écran d'accueil",
+                                        tint = NeonCyan
+                                    )
+                                }
+
                                 if (currentUser.role == "ADMIN") {
                                     IconButton(onClick = { currentScreen = FGameScreen.ADMIN }) {
                                         Icon(
@@ -175,6 +185,10 @@ fun FGameMainScreen(viewModel: MainViewModel) {
                     }
                 }
             }
+        }
+
+        if (showInstallAppDialog) {
+            InstallAppDialog(onDismiss = { showInstallAppDialog = false })
         }
     }
 }

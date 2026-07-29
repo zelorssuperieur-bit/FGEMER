@@ -15,7 +15,7 @@ import androidx.room.RoomDatabase
         TournamentEntity::class,
         FollowEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class FGameDatabase : RoomDatabase() {

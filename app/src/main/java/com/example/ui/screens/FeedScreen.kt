@@ -33,6 +33,7 @@ import com.example.data.CommentEntity
 import com.example.data.PostEntity
 import com.example.ui.MainViewModel
 import com.example.ui.components.FGameEmptyState
+import com.example.ui.components.InstallAppDialog
 import com.example.ui.components.UserAvatar
 import com.example.ui.theme.NeonCyan
 import com.example.ui.theme.NeonPink
@@ -52,6 +53,8 @@ fun FeedScreen(
     val activeComments by viewModel.activeComments.collectAsState()
 
     var showCreatePostDialog by remember { mutableStateOf(false) }
+    var showInstallBanner by remember { mutableStateOf(true) }
+    var showInstallDialog by remember { mutableStateOf(false) }
     val context = LocalContext.current
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -67,6 +70,72 @@ fun FeedScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 80.dp, top = 8.dp)
             ) {
+                // Install App Banner Item
+                item {
+                    if (showInstallBanner) {
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 6.dp),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f)
+                            )
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.InstallMobile,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(36.dp)
+                                )
+
+                                Spacer(modifier = Modifier.width(12.dp))
+
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "Téléchargez l'application FGAME 📲",
+                                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                                    )
+                                    Text(
+                                        text = "Ajoutez un raccourci sur votre écran d'accueil pour un accès facile et instantané !",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                                    )
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Button(
+                                        onClick = { showInstallDialog = true },
+                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                                        colors = ButtonDefaults.buttonColors(containerColor = NeonCyan, contentColor = Color.Black)
+                                    ) {
+                                        Icon(Icons.Default.InstallMobile, contentDescription = null, modifier = Modifier.size(16.dp))
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text("Ajouter à l'écran d'accueil", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+
+                                IconButton(
+                                    onClick = { showInstallBanner = false },
+                                    modifier = Modifier.align(Alignment.Top)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Close,
+                                        contentDescription = "Fermer",
+                                        tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // Header Post Creation Trigger Bar
                 item {
                     Card(
@@ -145,6 +214,13 @@ fun FeedScreen(
                 showCreatePostDialog = false
                 Toast.makeText(context, "Publication créée avec succès !", Toast.LENGTH_SHORT).show()
             }
+        )
+    }
+
+    // Install App Dialog
+    if (showInstallDialog) {
+        InstallAppDialog(
+            onDismiss = { showInstallDialog = false }
         )
     }
 
