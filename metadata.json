@@ -1,0 +1,6 @@
+{
+  "name": "FGAME",
+  "description": "Réseau social gaming moderne : publications, messagerie, tournois et espace administrateur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
